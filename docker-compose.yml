@@ -7,3 +7,16 @@ services:
     volumes:
       - ./Infrastructure/BlueIndustries/Public/web:/usr/share/nginx/html:ro
     restart: unless-stopped
+
+  samba:
+    image: ghcr.io/servercontainers/samba:smbd-only-latest
+    container_name: blueindustries-samba
+    ports:
+      - "127.0.0.1:445:445"
+    environment:
+      ACCOUNT_blueuser: "${SMB_PASSWORD}"
+      UID_blueuser: "1000"
+      SAMBA_VOLUME_CONFIG_partage: "[Partage]; path=/shares/Partage; valid users = blueuser; guest ok = no; read only = no; browseable = yes"
+    volumes:
+      - ./Infrastructure/BlueIndustries/Documents/Partage:/shares/Partage
+    restart: unless-stopped
