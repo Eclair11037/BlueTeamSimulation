@@ -3,7 +3,7 @@ services:
     image: nginx:alpine
     container_name: blueindustries-web
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     volumes:
       - ./Infrastructure/BlueIndustries/Public/web:/usr/share/nginx/html:ro
     restart: unless-stopped
@@ -16,7 +16,10 @@ services:
     environment:
       ACCOUNT_blueuser: "${SMB_PASSWORD}"
       UID_blueuser: "1000"
-      SAMBA_VOLUME_CONFIG_partage: "[Partage]; path=/shares/Partage; valid users = blueuser; guest ok = no; read only = no; browseable = yes"
+      GROUP_blue-users: "1005"
+      GROUPS_blueuser: "blue-users"
+      SAMBA_CONF_LOG_LEVEL: "2"
+      SAMBA_VOLUME_CONFIG_partage: "[Partage]; path=/shares/Partage; valid users = blueuser; guest ok = no; read only = no; browseable = yes; force group = blue-users; create mask = 0660; force create mode = 0660; directory mask = 2770; force directory mode = 2770"
     volumes:
       - ./Infrastructure/BlueIndustries/Documents/Partage:/shares/Partage
     restart: unless-stopped

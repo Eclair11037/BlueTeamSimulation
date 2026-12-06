@@ -1,0 +1,20 @@
+Port 22
+AddressFamily any
+
+PermitRootLogin no
+
+PubkeyAuthentication yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+
+MaxAuthTries 3
+LoginGraceTime 60
+MaxSessions 5
+
+X11Forwarding no
+LogLevel VERBOSE
+AllowTcpForwarding no
+PermitTunnel no
+
+UsePAM yes
+PrintMotd no
