@@ -29,7 +29,7 @@ def identify_event(status):
 
 def collect():
 
-    command = ["docker", "logs", "-f", "blueindustries-web"]
+    command = ["docker", "logs", "-f","--tail","0","blueindustries-web"]
 
     print("Collecte des événements Web en cours...")
 
