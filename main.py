@@ -1,3 +1,4 @@
+import collecteurs
 from Session.session import Session
 
 
@@ -10,9 +11,11 @@ def main():
 
     session = Session(duree_preparation, duree_attaque)
 
-    session.lancer()
+    processus = collecteurs.start()
 
+    try:
+        session.lancer()
+    collecteurs.stop(processus)
 
 if __name__ == "__main__":
     main()
-
