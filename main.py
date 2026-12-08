@@ -1,27 +1,16 @@
-import time
-from collecteurs import start, stop
+from Session.session import Session
 
 
 def main():
 
-    print("Démarrage en cours :")
+    print("Bienvenue dans BlueTeamSimulation")
 
-    processus = start()
+    duree_preparation = int(input("Durée de préparation (minutes) : "))
+    duree_attaque = int(input("Durée d'attaque (minutes) : "))
 
-    print("Les collecteurs SSH et Web sont démarrés")
-    print("Appuyez sur Ctrl + C pour arrêter la simulation")
+    session = Session(duree_preparation, duree_attaque)
 
-    try:
-        while True:
-            time.sleep(1)
-
-    except KeyboardInterrupt:
-        print("")
-        print("Arrêt en cours :")
-
-    finally:
-        stop(processus)
-        print("Terminé")
+    session.lancer()
 
 
 if __name__ == "__main__":
