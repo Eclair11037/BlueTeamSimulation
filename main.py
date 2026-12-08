@@ -15,7 +15,8 @@ def main():
 
     try:
         session.lancer()
-    collecteurs.stop(processus)
+    finally:
+        collecteurs.stop(processus)
 
 if __name__ == "__main__":
     main()
